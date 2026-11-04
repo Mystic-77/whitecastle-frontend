@@ -4,9 +4,18 @@ const DIE_STYLE = {
   coral: { fill: '#e2674d', pip: '#fff4ec', edge: '#a8412e' },
   black: { fill: '#2a2a32', pip: '#f2f2f2', edge: '#0d0d12' },
   white: { fill: '#f3ecdc', pip: '#2a2a32', edge: '#b9ae93' },
+  green: { fill: '#8fc24a', pip: '#1f2d10', edge: '#5b8a1f' },
 };
-const svg = (inner, vb = '0 0 24 24', cls = 'ic', extra = '') =>
-  `<svg class="${cls}" viewBox="${vb}" ${extra} aria-hidden="true">${inner}</svg>`;
+// A label turns on the native hover tooltip (<title>) and an accessible name.
+const svg = (inner, vb = '0 0 24 24', cls = 'ic', label = '') =>
+  `<svg class="${cls}" viewBox="${vb}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${label ? `<title>${label}</title>` : ''}${inner}</svg>`;
+
+const NAMES = {
+  coin: 'Coins', seal: 'Daimyo Seals', food: 'Food', iron: 'Iron', mop: 'Mother-of-Pearl',
+  cp: 'Clan Points', influence: 'Influence (Passage of Time)', any: 'Any resource of your choice (food, iron or mother-of-pearl)',
+  chasen: 'Chasen (tea whisk)', geisha: 'Geisha',
+  courtier: 'Courtier', warrior: 'Warrior', gardener: 'Gardener', well: 'The Well', lantern: 'Lantern reward', favor: 'Daimyo favor',
+};
 
 const ICONS = {
   coin: '<circle cx="12" cy="12" r="10" fill="#d9a63a" stroke="#8a6414" stroke-width="1.5"/><rect x="8.5" y="8.5" width="7" height="7" fill="#2b2418"/>',
@@ -19,6 +28,8 @@ const ICONS = {
   cp: '<path d="M12 21 3 9c5-7 13-7 18 0z" fill="#d8463a" stroke="#7a1d16" stroke-width="1.3"/><path d="M12 21 8 8M12 21l4-13M12 21V6" stroke="#f4b2a4" stroke-width="1"/>',
   influence: '<circle cx="12" cy="12" r="10" fill="#2f8f95" stroke="#175a5e" stroke-width="1.4"/><path d="M5 15c4-1 6-5 8-8 1 3 3 5 6 6-4 0-6 2-9 5 0-2-2-3-5-3z" fill="#f3f7f7"/>',
   any: '<circle cx="7" cy="12" r="4.500" fill="#efe1c0"/><circle cx="17" cy="9" r="4.500" fill="#7d8794"/><circle cx="14" cy="17" r="4.500" fill="#e8ecf4"/>',
+  chasen: '<path d="M12 2c-2 0-3 1-3 3v5c0 2 1 3 3 3s3-1 3-3V5c0-2-1-3-3-3z" fill="#c8a36a" stroke="#6b4f22" stroke-width="1.2"/><path d="M7 12c-2 3-2 6 0 9M10 13c-1 3-1 5 0 8M14 13c1 3 1 5 0 8M17 12c2 3 2 6 0 9" stroke="#7fae3f" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+  geisha: meepleInner('#d46a9a'),
   courtier: meepleInner('#3b78c4'),
   warrior: meepleInner('#c8453b'),
   gardener: meepleInner('#4a9f58'),
@@ -31,8 +42,8 @@ function meepleInner(fill) {
   return `<path d="M12 2.500a3.500 3.500 0 0 1 1.800 6.500c3 .8 5.200 3 6.200 6.500l-3.200.8-.8-2.200V21H8V14.100l-.8 2.200L4 15.500c1-3.500 3.200-5.700 6.200-6.500A3.500 3.500 0 0 1 12 2.500z" fill="${fill}" stroke="rgba(0,0,0,.55)" stroke-width="1.200"/>`;
 }
 
-const icon = (k, cls = 'ic') => svg(ICONS[k] || ICONS.favor, '0 0 24 24', cls);
-const meeple = (playerColor, cls = 'ic') => svg(meepleInner(PLAYER_HEX[playerColor] || '#888'), '0 0 24 24', cls);
+const icon = (k, cls = 'ic') => svg(ICONS[k] || ICONS.favor, '0 0 24 24', cls, NAMES[k] || k);
+const meeple = (playerColor, cls = 'ic', label = `${playerColor} clan member`) => svg(meepleInner(PLAYER_HEX[playerColor] || '#888'), '0 0 24 24', cls, label);
 
 const PIPS = {
   1: [[12, 12]], 2: [[7, 7], [17, 17]], 3: [[7, 7], [12, 12], [17, 17]],
@@ -42,9 +53,9 @@ const PIPS = {
 function die(color, value, cls = 'die') {
   const s = DIE_STYLE[color];
   const pips = (PIPS[value] || []).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.100" fill="${s.pip}"/>`).join('');
-  return svg(`<rect x="1.500" y="1.500" width="21" height="21" rx="4.500" fill="${s.fill}" stroke="${s.edge}" stroke-width="1.500"/>${pips}`, '0 0 24 24', cls);
+  return svg(`<rect x="1.500" y="1.500" width="21" height="21" rx="4.500" fill="${s.fill}" stroke="${s.edge}" stroke-width="1.500"/>${pips}`, '0 0 24 24', cls, `${color} die showing ${value}`);
 }
-const dieTile = (color) => svg(`<rect x="2" y="2" width="20" height="20" rx="3" fill="${DIE_STYLE[color].fill}" opacity=".9" stroke="${DIE_STYLE[color].edge}" stroke-width="1.500"/><rect x="7" y="7" width="10" height="10" rx="2" fill="none" stroke="${DIE_STYLE[color].pip}" stroke-width="1.400"/>`, '0 0 24 24', 'ic tile');
+const dieTile = (color) => svg(`<rect x="2" y="2" width="20" height="20" rx="3" fill="${DIE_STYLE[color].fill}" opacity=".9" stroke="${DIE_STYLE[color].edge}" stroke-width="1.500"/><rect x="7" y="7" width="10" height="10" rx="2" fill="none" stroke="${DIE_STYLE[color].pip}" stroke-width="1.400"/>`, '0 0 24 24', 'ic tile', `${color} die tile: a ${color} die uses this action`);
 
 // deterministic pseudo-random so generated scenery is stable between renders
 function prng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }

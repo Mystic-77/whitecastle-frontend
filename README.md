@@ -13,7 +13,11 @@ Plain HTML/CSS/JS, no build step. The client renders whatever state the server s
 - `index.html`, `style.css` - page + theme
 - `art.js` - original SVG art (icons, dice, meeples, banner), generated in code
 - `config.js` - WebSocket URL (`wss://whitecastle-ws.mystic77.xyz/ws` on mystic77.xyz, otherwise `ws://<host>:4480/ws`)
-- `app.js` - lobby, board, player panels, prompts
+- `app.js` - lobby (incl. Matcha toggle), board, player panels, prompts, game log, chat
+
+## Layout
+
+Responsive: on phones (<760px) one pane at a time with a bottom tab bar (Board / Players / Log / Chat, with unread badges); on tablets (760-1199px) the board plus a side column that the tabs switch between players/log/chat; on desktop (>=1200px) board, players and log+chat are all visible. Every icon has a hover tooltip naming it. Dice on a space are drawn stacked (oldest at the bottom, ringed in the owner's colour) with the value the next die is compared against.
 
 ## Local dev
 
