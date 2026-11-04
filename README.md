@@ -26,8 +26,11 @@ Run the backend (`PORT=4480 npm start` in `whitecastle-backend`), then serve thi
 ## Deploy (RPi5)
 
 ```bash
-sudo mkdir -p /srv/whitecastle-frontend && sudo cp -r index.html style.css art.js config.js app.js /srv/whitecastle-frontend/
+sudo mkdir -p /srv/whitecastle-frontend && sudo chown mystic:mystic /srv/whitecastle-frontend
+./deploy.sh   # copies the client and stamps the git hash into asset URLs
 ```
+
+The stamp matters: Cloudflare's edge caches `.js`/`.css` for ~4 hours, so without versioned URLs a deploy can serve a stale client. The Caddy block below also sends `Cache-Control: no-cache`.
 
 Append to `/etc/caddy/Caddyfile` then `sudo systemctl reload caddy`:
 
@@ -36,6 +39,7 @@ Append to `/etc/caddy/Caddyfile` then `sudo systemctl reload caddy`:
 	root * /srv/whitecastle-frontend
 	file_server
 	encode gzip
+	header Cache-Control "no-cache"
 }
 ```
 
