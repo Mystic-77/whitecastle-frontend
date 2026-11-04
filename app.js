@@ -21,7 +21,7 @@
   const COLORS = ['coral', 'black', 'white'];
   const bColors = (g) => (g.matcha ? [...COLORS, 'green'] : COLORS);
 
-  const mqWide = window.matchMedia('(min-width: 1200px)');
+  const mqWide = window.matchMedia('(min-width: 1360px)');
   const mqMid = window.matchMedia('(min-width: 760px)');
 
   // ------------------------------------------------------------ connection

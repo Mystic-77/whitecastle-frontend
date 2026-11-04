@@ -17,7 +17,7 @@ Plain HTML/CSS/JS, no build step. The client renders whatever state the server s
 
 ## Layout
 
-Responsive: on phones (<760px) one pane at a time with a bottom tab bar (Board / Players / Log / Chat, with unread badges); on tablets (760-1199px) the board plus a side column that the tabs switch between players/log/chat; on desktop (>=1200px) board, players and log+chat are all visible. Every icon has a hover tooltip naming it. Dice on a space are drawn stacked (oldest at the bottom, ringed in the owner's colour) with the value the next die is compared against.
+Responsive: on phones (<760px) one pane at a time with a bottom tab bar (Board / Players / Log / Chat, with unread badges); on tablets and small laptops (760-1359px) the board plus a side column that the tabs switch between players/log/chat; on wide desktop (>=1360px) board, players and log+chat are all visible. Every icon has a hover tooltip naming it. Dice on a space are drawn stacked (oldest at the bottom, ringed in the owner's colour) with the value the next die is compared against.
 
 ## Local dev
 

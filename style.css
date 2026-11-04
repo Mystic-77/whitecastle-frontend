@@ -122,8 +122,8 @@ small { font-size: 11px; color: var(--muted); }
 
 /* ---- responsive layout
    narrow (<760): one pane at a time, switched by the bottom tab bar
-   mid (760-1199): board on the left, players / log / chat share a right column (tab bar picks which)
-   wide (>=1200): board | players | log + chat, everything visible, no tab bar */
+   mid (760-1359): board on the left, players / log / chat share a right column (tab bar picks which)
+   wide (>=1360): board | players | log + chat, everything visible, no tab bar */
 .game { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; padding-bottom: 76px; }
 .statusbar { grid-column: 1 / -1; }
 .pane { display: none; gap: 10px; align-content: start; min-width: 0; }
@@ -146,7 +146,7 @@ small { font-size: 11px; color: var(--muted); }
   .game[data-tab=board] .pane[data-p=players] { display: grid; }
   .tab[data-t=board] { display: none; }
 }
-@media (min-width: 1200px) {
+@media (min-width: 1360px) {
   .game { grid-template-columns: minmax(0, 1fr) 340px 320px; padding-bottom: 0; }
   .pane { display: grid !important; }
   .pane[data-p=players] { grid-column: 2; grid-row: 2; }
@@ -174,3 +174,12 @@ small { font-size: 11px; color: var(--muted); }
   input, select { font-size: 16px; } /* avoids iOS zoom on focus */
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+
+/* ---- overflow fixes: grid/flex children default to min-width:auto, so one wide child (a card row, the 700px
+   passage track) stretches its whole column and spills under the neighbouring pane. Let everything shrink/wrap. */
+.pane { grid-template-columns: minmax(0, 1fr); }
+.pane > *, .bridges > *, .two > *, .floor > *, .yards > *, .castle > *, .gardens > *, .room > *, .space > *, .bridge > * { min-width: 0; }
+.crow { flex-wrap: wrap; min-width: 0; }
+.sect, .card, .room, .space, .bridge, .gcard, .yard { overflow-wrap: anywhere; }
+.bridge .track { flex-wrap: wrap; }
+.dcells { min-width: 0; }
